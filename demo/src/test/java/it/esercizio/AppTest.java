@@ -1,38 +1,27 @@
 package it.esercizio;
 
-import junit.framework.Test;
-import junit.framework.TestCase;
-import junit.framework.TestSuite;
+import org.junit.jupiter.api.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Unit test for simple App.
  */
-public class AppTest 
-    extends TestCase
-{
-    /**
-     * Create the test case
-     *
-     * @param testName name of the test case
-     */
-    public AppTest( String testName )
-    {
-        super( testName );
+public class AppTest
+{   App app = new App();
+
+    @Test // diciamo a junit che questo è un test
+    void sommaDueNumeriPositivi(){
+        assertEquals(5, app.somma(2, 3)); // la somma deve essere uguale al valore che si aspetta il test
     }
 
-    /**
-     * @return the suite of tests being tested
-     */
-    public static Test suite()
-    {
-        return new TestSuite( AppTest.class );
+    @Test
+    void dividiDueNumeri(){
+        assertEquals(5, app.dividi(10, 2)); //divide per un numero intero
+        }
+
+    @Test
+    void dividiPerZero(){
+        assertThrows(IllegalArgumentException.class, () -> app.dividi(5, 0)); // qua si aspetta che fallisca
     }
 
-    /**
-     * Rigourous Test :-)
-     */
-    public void testApp()
-    {
-        assertTrue( true );
-    }
 }
