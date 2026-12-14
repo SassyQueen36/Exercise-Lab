@@ -121,4 +121,24 @@ public class ContoBancarioTest {
         assertEquals(100, conto.getSaldo());
         assertEquals(20, c2.getSaldo());
     }
+
+    //test 16: applico un interesse normale
+    @Test
+    void applicaInteresseNormale(){
+        conto.applicaInteresse(10); // il 10% di 100 è 10
+        assertEquals(110, conto.getSaldo(), 0.001); // mi aspetto il saldo piu l'interesse
+    }
+
+    //test 17: percentuale negativa
+    @Test
+    void applicaInteresseNegativo(){
+        assertThrows(IllegalArgumentException.class, () -> conto.applicaInteresse(-5));
+    }
+
+    //test 18: percentuale uguale a zero, quindi il saldo non deve cambiare
+    @Test
+    void applicaInteresseZero(){
+        conto.applicaInteresse(0);
+        assertEquals(100, conto.getSaldo(), 0.001);
+    }
 }
