@@ -4,6 +4,7 @@ public class ContoBancario {
     private final String titolare;
     private double saldo;
 
+    // test fatti ok
     public ContoBancario(String titolare, double saldoIniziale) {
         if (titolare == null || titolare.isBlank()) {
             throw new IllegalArgumentException("Titolare non valido");
@@ -19,6 +20,7 @@ public class ContoBancario {
 
     public double getSaldo() { return saldo; }
 
+    // test fatti ok
     public void deposita(double importo) {
         if (importo <= 0) {
             throw new IllegalArgumentException("Importo non valido");
@@ -26,6 +28,7 @@ public class ContoBancario {
         saldo += importo;
     }
 
+    // test fatti ok
     public void preleva(double importo) {
         if (importo <= 0) {
             throw new IllegalArgumentException("Importo non valido");
@@ -36,12 +39,13 @@ public class ContoBancario {
         saldo -= importo;
     }
 
+    // test fatti ok
     public void trasferisci(ContoBancario destinazione, double importo) {
         if (destinazione == null) {
             throw new IllegalArgumentException("Destinazione nulla");
         }
-        destinazione.deposita(importo);
         this.preleva(importo);
+        destinazione.deposita(importo);
     }
 
     public void applicaInteresse(double percentuale) {
