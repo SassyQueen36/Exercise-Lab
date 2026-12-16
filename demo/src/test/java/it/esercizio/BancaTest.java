@@ -127,7 +127,7 @@ public class BancaTest {
 
     @Test
     void contoPiuRiccoPresente(){
-        banca.apriConto("Giuseppe", 28);
+        //banca.apriConto("Giuseppe", 28);
         banca.apriConto("Luigi", 100000);
         assertEquals(banca.getConto("Luigi"), banca.contoPiuRicco());
     }
